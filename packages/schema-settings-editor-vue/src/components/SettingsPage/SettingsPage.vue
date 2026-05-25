@@ -43,13 +43,17 @@ const props = withDefaults(
   },
 );
 
-/** Pinned footer + internal scroll; default on when `editorHeight` is provided */
+/** Pinned footer + internal scroll; default on when `fixedPanel` or `editorHeight` is set */
 const fixedPanel = computed(() => props.fixedPanel ?? !!props.editorHeight);
 
 const pageStyle = computed(() => {
   const style: Record<string, string> = {};
   if (props.panelWidth) style['--sse-panel-width'] = props.panelWidth;
-  if (props.layoutHeight) style['--sse-layout-height'] = props.layoutHeight;
+  if (props.layoutHeight) {
+    style['--sse-layout-height'] = props.layoutHeight;
+    // Direct height so % resolves reliably (var(--sse-layout-height) alone can stay content-sized)
+    style.height = props.layoutHeight;
+  }
   if (props.editorHeight) style['--sse-editor-height'] = props.editorHeight;
   return style;
 });

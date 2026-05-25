@@ -7,6 +7,8 @@ const apiOk = ref<boolean | null>(null);
 const activeKey = ref('tags');
 const useDefaultTheme = ref(true);
 const showDemoChrome = ref(true);
+/** Fill remaining viewport (pinned footer). Off = panel height follows content. */
+const fillViewportHeight = ref(false);
 
 const keys = ['tags', 'sourceFilters', 'consignors', 'platformPercent', 'locations'];
 const labels: Record<string, string> = {
@@ -85,7 +87,13 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="demo-app" :class="{ 'demo-app--minimal': !showDemoChrome }">
+  <div
+    class="demo-app"
+    :class="{
+      'demo-app--minimal': !showDemoChrome,
+      'demo-app--panel-fill': fillViewportHeight,
+    }"
+  >
     <div class="demo-controls">
       <label class="demo-control-toggle" title="Title, test scenario, and other demo-only copy">
         <input v-model="showDemoChrome" type="checkbox" />
@@ -98,6 +106,13 @@ onMounted(async () => {
         <input v-model="useDefaultTheme" type="checkbox" />
         <span>Default package styles</span>
       </label>
+      <label
+        class="demo-control-toggle"
+        title="Fill remaining viewport and pin footer; off = panel height follows content"
+      >
+        <input v-model="fillViewportHeight" type="checkbox" />
+        <span>Fill viewport height</span>
+      </label>
     </div>
 
     <template v-if="showDemoChrome">
@@ -106,6 +121,9 @@ onMounted(async () => {
         <p class="demo-subtitle">Demo · Vue 3 + <code>SettingsEditor.Demo.Api</code></p>
         <p v-if="!useDefaultTheme" class="demo-theme-hint">
           Layout only — no package theme. Style <code>.sse-*</code> classes in your app CSS.
+          <template v-if="fillViewportHeight">
+            Host example: <code>.demo-editor-host--fill .sse--no-theme</code> below.
+          </template>
         </p>
       </header>
     </template>
@@ -130,14 +148,15 @@ onMounted(async () => {
       </p>
     </section>
 
-    <div class="demo-editor-host">
+    <div class="demo-editor-host" :class="{ 'demo-editor-host--fill': fillViewportHeight }">
       <SettingsPage
         v-model:active-key="activeKey"
         :keys="keys"
         :labels="labels"
         panel-width="100%"
-        layout-height="100%"
-        editor-height="100%"
+        :fixed-panel="fillViewportHeight"
+        :layout-height="fillViewportHeight ? '100%' : undefined"
+        :editor-height="fillViewportHeight ? '100%' : undefined"
         :use-default-theme="useDefaultTheme"
         :fetch-settings="fetchSettings"
         :save-settings="saveSettings"
@@ -148,26 +167,44 @@ onMounted(async () => {
 </template>
 
 <style>
+/*
+ * Viewport fill: see packages/README.md § "Viewport fill (fixed panel) — do not break".
+ * Fill checkbox → fixed-panel + 100% heights + .demo-editor-host--fill (no ResizeObserver).
+ */
 html,
-body,
-#app {
+body {
   height: 100%;
   margin: 0;
-  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0;
+  margin: 0;
 }
 
 .demo-app {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   box-sizing: border-box;
-  height: 100%;
+  min-height: 0;
   margin: 0;
   padding: 1.25rem 1.25rem 1rem;
-  overflow: hidden;
+  overflow: auto;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 14px;
   color: #1a1d26;
   background: #e8ebf0;
+}
+
+/* Fill on: no page scroll; editor host eats remaining viewport */
+.demo-app--panel-fill {
+  overflow: hidden;
 }
 
 .demo-app--minimal {
@@ -332,10 +369,41 @@ body,
   border-radius: 4px;
 }
 
-/* Flex child so SettingsPage layout-height/editor-height 100% fill remaining viewport */
+/* Off: only as tall as the settings UI */
 .demo-editor-host {
-  flex: 1 1 auto;
-  min-height: 0;
+  display: block;
+  flex: 0 0 auto;
   width: 100%;
+}
+
+/* On: flex child fills viewport below chrome */
+.demo-editor-host--fill {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.demo-editor-host--fill > .sse-settings-page {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Host / external CSS example when layout-only + fill */
+.demo-editor-host--fill > .sse-settings-page.sse--no-theme {
+  --sse-layout-height: 100%;
+  --sse-editor-height: 100%;
+}
+
+.demo-editor-host--fill > .sse-settings-page.sse--no-theme .sse-editor.sse-editor--fixed {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  height: auto;
+  max-height: none;
 }
 </style>

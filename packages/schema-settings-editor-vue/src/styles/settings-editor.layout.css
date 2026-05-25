@@ -28,13 +28,34 @@
   line-height: 1.45;
 }
 
+/* Fixed shell: flex row fills host height better than grid + % row sizing */
 .sse-settings-page--fixed {
+  display: flex;
+  flex-direction: row;
   align-items: stretch;
+  gap: var(--sse-space-xl);
   min-height: 0;
+  max-height: 100%;
+  height: var(--sse-layout-height);
 }
 
 .sse-settings-page--fixed > * {
   min-height: 0;
+}
+
+.sse-settings-page--fixed .sse-nav {
+  flex: 0 0 var(--sse-nav-width);
+  width: var(--sse-nav-width);
+  min-width: var(--sse-nav-width);
+}
+
+.sse-settings-page--fixed .sse-editor.sse-editor--fixed {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  height: auto;
+  max-height: none;
 }
 
 /* —— Nav column —— */
@@ -329,8 +350,18 @@
 }
 
 @media (max-width: 720px) {
-  .sse-settings-page {
+  .sse-settings-page:not(.sse-settings-page--fixed) {
     grid-template-columns: 1fr;
+  }
+
+  .sse-settings-page--fixed {
+    flex-direction: column;
+  }
+
+  .sse-settings-page--fixed .sse-nav {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
   }
 
   .sse-nav {

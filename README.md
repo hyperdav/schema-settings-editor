@@ -6,12 +6,42 @@ Extracted from patterns in [inventory-app](https://github.com/hyperdav/inventory
 
 ## Repository layout
 
+**Library source is in two places:** `src/` (C# / NuGet) and `packages/` (TypeScript + Vue / npm). `demo/` only consumes those libraries.
+
+Full map (file-level detail): **[STRUCTURE.md](STRUCTURE.md)**
+
 ```
-src/           SchemaSettingsEditor.* NuGet projects
-packages/      @hyperdav/schema-settings-editor (+ vue)
-demo/          SettingsEditor.Demo.Api + Demo.Web
-fixtures/      Golden JSON from inventory keys
-tests/         .NET unit tests
+schema-settings-editor/
+├── src/              ← C# library SOURCE (NuGet) — backend map below
+├── packages/         ← TS + Vue library SOURCE (npm)
+│   ├── schema-settings-editor/src/       editor-data.ts, types, …
+│   └── schema-settings-editor-vue/src/   SettingsPage, TableEditor, CSS
+├── demo/             ← sample app (uses both libraries)
+│   ├── SettingsEditor.Demo.Api/          Program, DemoSchemaProvider, SettingsController
+│   └── SettingsEditor.Demo.Web/          App.vue, Vite
+├── fixtures/
+├── tests/
+└── scripts/
+```
+
+**Backend (`src/` + demo API)** — full map in [STRUCTURE.md § Backend](STRUCTURE.md#backend-map-src--demo-api):
+
+```
+src/
+├── SchemaSettingsEditor.Core/            # schema DTOs, validate, sanitize, store interfaces
+│   ├── Schema/                           # SettingsGetResponse, SettingsKeyEditorSchema, …
+│   ├── Storage/                          # ISettingsDocumentStore, ISettingsEditorSchemaProvider
+│   ├── Validation/                       # SettingsSchemaValidator
+│   └── Sanitization/                     # SettingsDocumentSanitizer
+├── SchemaSettingsEditor.AspNetCore/      # SettingsControllerBase (GET/PUT)
+└── SchemaSettingsEditor.EntityFrameworkCore/
+    ├── Document/                         # DocumentSettingsStore + SQLite (demo)
+    └── Column/                           # IColumnMappedSettingsStore (inventory seam)
+
+demo/SettingsEditor.Demo.Api/
+├── Program.cs                            # DI, demo-settings.db, seed, CORS
+├── DemoSchemaProvider.cs                 # editor schema for demo keys
+└── Controllers/SettingsController.cs     # route api/v1/settings
 ```
 
 ## Quick start (demo)
@@ -23,6 +53,8 @@ bash scripts/run-demo.sh
 ```
 
 Open **http://localhost:5173/** — left nav + editor. API listens on **5273**.
+
+Demo toggles: **Fill viewport height** / **Default package styles** — how they interact with layout is documented in [`packages/README.md`](packages/README.md) (section **Viewport fill — do not break**).
 
 If **Consignors** shows raw JSON with “No editor schema”, an old API is still bound to port **5273**. Stop it and restart (`bash scripts/run-demo.sh`). On startup the API logs `Demo editor schema keys: …` — that list must include `consignors`.
 

@@ -63,11 +63,39 @@ Hooks are `sse-*` classes (e.g. `.sse-editor-header-top`, `.sse-editor-header-ac
 |-----------|-----|
 | Layout size | `--sse-panel-width`, `--sse-nav-width`; optional `--sse-editor-height` + `--sse-layout-height` with `.sse-editor--fixed` |
 | Props | `panel-width`, `editor-height`, `layout-height`, `fixed-panel`, `use-default-theme` |
-| Panel modes | **Flow** (default): no `editor-height` — content grows, footer at bottom of panel. **Fixed**: `editor-height` (demo: `100%` in a tall host) — body scrolls, footer pinned |
+| Panel modes | **Flow** (default): omit `editor-height` / `fixed-panel` — panel grows with content, footer after body, host may scroll. **Fixed**: set `fixed-panel` + `layout-height` + `editor-height` (often `100%` inside a flex host) — `.sse-editor-body` scrolls, footer pinned |
 | Theme only | Override `--sse-color-*` or replace theme with host CSS on `sse-*` classes |
-| Demo shell | External styles in `App.vue` |
+| Demo shell | External styles in `demo/SettingsEditor.Demo.Web/src/App.vue` — see **Viewport fill** below |
 
 Inventory can use layout-only + Material styles on the same class names.
+
+### Viewport fill (fixed panel) — do not break
+
+This regressed several times in the demo. Keep this checklist before changing layout CSS or `App.vue` shell styles.
+
+**Intended behavior**
+
+| Mode | Props | Host shell | Editor |
+|------|--------|------------|--------|
+| Flow | No `editor-height`, `fixed-panel` false/omitted | Container height = content | Footer follows table; page/host scrolls |
+| Fill viewport | `fixed-panel` + `layout-height` + `editor-height` (e.g. `100%`) | Flex child with `flex: 1 1 0`, `min-height: 0`, definite height (e.g. `100dvh` chain) | `.sse-settings-page--fixed` + `.sse-editor--fixed`; body scrolls inside panel |
+
+**What works (current approach)**
+
+1. **Package** (`settings-editor.layout.css`): `.sse-settings-page--fixed` uses **flex row** (not grid) for the shell, sets `height: var(--sse-layout-height)`, and stretches `.sse-editor--fixed` with `flex: 1 1 0` + `min-height: 0`.
+2. **SettingsPage**: `fixed-panel` prop (or `editor-height`) toggles fixed mode; `pageStyle` sets inline `height` when `layoutHeight` is passed (not only the CSS variable).
+3. **Demo** (`App.vue`): **Fill viewport height** checkbox binds directly to `fixed-panel` + `100%` heights — no `ResizeObserver`, no pixel measurement.
+4. **Demo host CSS**: `.demo-editor-host--fill` grows in `.demo-app--panel-fill` (`overflow: hidden`). Host-only full-height rules for layout-only mode: `.demo-editor-host--fill > .sse-settings-page.sse--no-theme`.
+5. **Footer alignment**: right-aligned JSON + Save is **theme only** (`.sse-settings-page:not(.sse--no-theme) .sse-actions-end`). Do not add `margin-left: auto` on `.sse-actions-end` for both theme states in the demo.
+
+**What broke us (avoid)**
+
+- **ResizeObserver + `clientHeight > 0` before setting heights** — deadlock: host stays content-sized until `SettingsPage` is fixed, but fixed mode never enables without a height. Checkbox appeared to do nothing.
+- **Grid + `height: 100%` without `grid-template-rows: minmax(0, 1fr)`** — implicit `auto` rows stay content-sized; footer moves with the table.
+- **Only setting `--sse-layout-height` via CSS var** — `height: var(--sse-layout-height)` can still compute to `auto` if the percentage has no definite containing block.
+- **Forcing `margin-left: auto` on `.sse-actions-end` in demo host CSS for both theme and no-theme** — toggle for default styles looked ineffective.
+
+**Demo reference** — `demo/SettingsEditor.Demo.Web/src/App.vue` (search `demo-editor-host--fill`, `demo-app--panel-fill`).
 
 Optional later: theme preset package, or document ngVue3 wrapper class (`.settings-vue-host`) for inventory.
 
