@@ -1,0 +1,344 @@
+/**
+ * Layout contract for @hyperdav/schema-settings-editor-vue
+ * Always loaded — positions regions (nav, header/toolbar, scroll body, footer).
+ * Hosts may override sizing via --sse-* variables; do not rely on theme for structure.
+ */
+.sse-settings-page,
+.sse-settings-page * {
+  box-sizing: border-box;
+}
+
+.sse-settings-page {
+  --sse-space-xs: 0.25rem;
+  --sse-space-sm: 0.5rem;
+  --sse-space-md: 0.75rem;
+  --sse-space-lg: 1rem;
+  --sse-space-xl: 1.5rem;
+  --sse-nav-width: 220px;
+  --sse-panel-width: 100%;
+  --sse-layout-height: auto;
+  --sse-editor-height: auto;
+
+  display: grid;
+  grid-template-columns: var(--sse-nav-width) minmax(0, 1fr);
+  gap: var(--sse-space-xl);
+  align-items: start;
+  height: var(--sse-layout-height);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.sse-settings-page--fixed {
+  align-items: stretch;
+  min-height: 0;
+}
+
+.sse-settings-page--fixed > * {
+  min-height: 0;
+}
+
+/* —— Nav column —— */
+.sse-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sse-space-xs);
+  margin: 0;
+  padding: 0;
+}
+
+.sse-nav button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--sse-space-md) var(--sse-space-lg);
+  text-align: left;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* —— Editor shell: header | body | footer —— */
+.sse-editor {
+  display: flex;
+  flex-direction: column;
+  width: var(--sse-panel-width);
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Flow (default): grows with content; footer after body; host/page scrolls */
+.sse-editor:not(.sse-editor--fixed) {
+  height: auto;
+  overflow: visible;
+}
+
+/* Fixed panel: host sets --sse-editor-height; body scrolls inside */
+.sse-editor--fixed {
+  height: var(--sse-editor-height);
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sse-editor-header {
+  margin: 0;
+  padding: var(--sse-space-xl) var(--sse-space-xl) var(--sse-space-lg);
+}
+
+.sse-editor--fixed .sse-editor-header,
+.sse-editor--fixed .sse-actions {
+  flex-shrink: 0;
+}
+
+/* Title left; toolbar controls (e.g. hide inactive) flush right */
+.sse-editor-header-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--sse-space-lg);
+}
+
+.sse-editor-title {
+  grid-column: 1;
+  margin: 0;
+  min-width: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sse-editor-header-actions,
+.sse-hide-inactive {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.sse-hide-inactive {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sse-space-md);
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sse-hide-inactive-label {
+  white-space: nowrap;
+}
+
+.sse-editor-header-checkbox-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 2.5rem;
+  flex-shrink: 0;
+}
+
+.sse-editor-header-checkbox-slot input[type='checkbox'] {
+  margin: 0;
+}
+
+.sse-editor-header .sse-note {
+  margin: var(--sse-space-sm) 0 0;
+}
+
+.sse-editor-body {
+  padding: var(--sse-space-lg) var(--sse-space-xl);
+}
+
+.sse-editor--fixed .sse-editor-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sse-editor-body--centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* —— Footer (neutral order; theme may align end cluster right) —— */
+.sse-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sse-space-lg);
+  margin: 0;
+  padding: var(--sse-space-lg) var(--sse-space-xl) var(--sse-space-xl);
+}
+
+.sse-actions-end {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sse-space-lg);
+}
+
+.sse-json-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sse-space-sm);
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sse-json-view-toggle input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+/* —— Form / table structure —— */
+.sse-label {
+  display: block;
+  margin: 0 0 var(--sse-space-sm);
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.sse-note {
+  margin: 0 0 var(--sse-space-md);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.sse-status {
+  margin: 0 0 var(--sse-space-lg);
+}
+
+.sse-error {
+  margin: 0 0 var(--sse-space-lg);
+  padding: var(--sse-space-md) var(--sse-space-lg);
+}
+
+.sse-input,
+.sse-textarea,
+.sse-table input[type='text'],
+.sse-table input[type='number'] {
+  width: 100%;
+  margin: 0;
+  padding: var(--sse-space-sm) var(--sse-space-md);
+  font: inherit;
+}
+
+.sse-textarea {
+  display: block;
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.sse-table input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.sse-table-wrap {
+  overflow-x: auto;
+  margin-bottom: var(--sse-space-md);
+}
+
+.sse-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.sse-table th,
+.sse-table td {
+  padding: var(--sse-space-sm) var(--sse-space-md);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.sse-table--key-value .sse-readonly {
+  width: 40%;
+  white-space: nowrap;
+}
+
+.sse-table td.sse-cell-actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.sse-color-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--sse-space-sm);
+  min-width: 10rem;
+}
+
+.sse-color-swatch {
+  width: 2.25rem;
+  height: 2rem;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.sse-color-hex {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--sse-space-sm) var(--sse-space-md);
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.sse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sse-space-sm);
+  margin: 0;
+  padding: var(--sse-space-sm) var(--sse-space-lg);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.sse-btn:disabled {
+  cursor: not-allowed;
+}
+
+.sse-add {
+  margin-top: var(--sse-space-sm);
+}
+
+.sse-string-list,
+.sse-table-editor,
+.sse-json {
+  margin: 0;
+}
+
+.sse-json .sse-textarea {
+  font-family: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 720px) {
+  .sse-settings-page {
+    grid-template-columns: 1fr;
+  }
+
+  .sse-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sse-nav button {
+    width: auto;
+  }
+}

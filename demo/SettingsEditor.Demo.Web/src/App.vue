@@ -1,0 +1,341 @@
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue';
+import type { SettingsGetResponse } from '@hyperdav/schema-settings-editor';
+import { SettingsPage } from '@hyperdav/schema-settings-editor-vue';
+
+const apiOk = ref<boolean | null>(null);
+const activeKey = ref('tags');
+const useDefaultTheme = ref(true);
+const showDemoChrome = ref(true);
+
+const keys = ['tags', 'sourceFilters', 'consignors', 'platformPercent', 'locations'];
+const labels: Record<string, string> = {
+  tags: 'Tags',
+  sourceFilters: 'Source filters',
+  consignors: 'Consignors',
+  platformPercent: 'Platform %',
+  locations: 'Locations',
+};
+
+/** Demo scenarios — what each nav tab exercises. */
+const scenarios: Record<
+  string,
+  { title: string; tags: string[]; description: string }
+> = {
+  tags: {
+    title: 'String list',
+    tags: ['stringList', 'optionalList'],
+    description:
+      'One value per line. `optionalListKeys` allows an empty list (Tags).',
+  },
+  sourceFilters: {
+    title: 'Collection table + soft delete',
+    tags: ['table', 'collection', 'softDelete', 'minListCount'],
+    description:
+      'Rows use an Active column to deactivate (no Remove button). Header: Hide inactive (count).',
+  },
+  consignors: {
+    title: 'Rich collection (consignors-style)',
+    tags: ['table', 'collection', 'text', 'color', 'number', 'boolean', 'softDelete', 'sortable'],
+    description:
+      'Multiple controls per row: Name, Color picker + hex, Consignor %, Active. Soft delete + hide inactive; sortOrder in data (reorder UI later).',
+  },
+  platformPercent: {
+    title: 'Properties table (object)',
+    tags: ['table', 'properties', 'numbers'],
+    description:
+      'Fixed key/value rows (Retail, Wholesale). No add row or hard delete.',
+  },
+  locations: {
+    title: 'Collection + nested string list',
+    tags: ['table', 'collection', 'nestedStringList', 'hardDelete'],
+    description:
+      'Location rows with `binRacks` nested data (structured nested UI not in demo yet — may JSON-fallback).',
+  },
+};
+
+const activeScenario = computed(() => scenarios[activeKey.value]);
+
+async function fetchSettings(): Promise<SettingsGetResponse> {
+  const res = await fetch('/api/v1/settings');
+  if (!res.ok) throw new Error(`GET failed: ${res.status}`);
+  return res.json();
+}
+
+async function saveSettings(settings: Record<string, unknown>): Promise<void> {
+  const res = await fetch('/api/v1/settings', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(settings),
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(text || `PUT failed: ${res.status}`);
+  }
+}
+
+onMounted(async () => {
+  try {
+    const res = await fetch('/api/v1/settings');
+    apiOk.value = res.ok;
+  } catch {
+    apiOk.value = false;
+  }
+});
+</script>
+
+<template>
+  <div class="demo-app" :class="{ 'demo-app--minimal': !showDemoChrome }">
+    <div class="demo-controls">
+      <label class="demo-control-toggle" title="Title, test scenario, and other demo-only copy">
+        <input v-model="showDemoChrome" type="checkbox" />
+        <span>Demo info</span>
+      </label>
+      <label
+        class="demo-control-toggle"
+        title="Package default theme vs layout-only (host styles sse-* classes)"
+      >
+        <input v-model="useDefaultTheme" type="checkbox" />
+        <span>Default package styles</span>
+      </label>
+    </div>
+
+    <template v-if="showDemoChrome">
+      <header class="demo-header">
+        <h1>Schema Settings Editor</h1>
+        <p class="demo-subtitle">Demo · Vue 3 + <code>SettingsEditor.Demo.Api</code></p>
+        <p v-if="!useDefaultTheme" class="demo-theme-hint">
+          Layout only — no package theme. Style <code>.sse-*</code> classes in your app CSS.
+        </p>
+      </header>
+    </template>
+
+    <p v-if="apiOk === false" class="demo-banner demo-banner--warn">
+      API not reachable. Start the API, then refresh:
+      <code>dotnet run --project demo/SettingsEditor.Demo.Api</code>
+      or <code>bash scripts/run-demo.sh</code>
+    </p>
+
+    <section v-if="showDemoChrome && activeScenario" class="demo-scenario">
+      <div class="demo-scenario-head">
+        <span class="demo-scenario-kicker">Test scenario</span>
+        <h2 class="demo-scenario-title">{{ activeScenario.title }}</h2>
+      </div>
+      <ul class="demo-scenario-tags" aria-label="Editor features">
+        <li v-for="tag in activeScenario.tags" :key="tag">{{ tag }}</li>
+      </ul>
+      <p class="demo-scenario-desc">{{ activeScenario.description }}</p>
+      <p class="demo-scenario-key">
+        Key: <code>{{ activeKey }}</code>
+      </p>
+    </section>
+
+    <div class="demo-editor-host">
+      <SettingsPage
+        v-model:active-key="activeKey"
+        :keys="keys"
+        :labels="labels"
+        panel-width="100%"
+        layout-height="100%"
+        editor-height="100%"
+        :use-default-theme="useDefaultTheme"
+        :fetch-settings="fetchSettings"
+        :save-settings="saveSettings"
+        row-key-strategy="slugFromValue"
+      />
+    </div>
+  </div>
+</template>
+
+<style>
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.demo-app {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 1.25rem 1.25rem 1rem;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #1a1d26;
+  background: #e8ebf0;
+}
+
+.demo-app--minimal {
+  padding: 0.5rem 0.75rem 0.5rem;
+}
+
+.demo-controls {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem 1.25rem;
+  margin: 0 0 0.75rem;
+}
+
+.demo-app--minimal .demo-controls {
+  margin-bottom: 0.5rem;
+}
+
+.demo-control-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #5c6578;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.demo-control-toggle input {
+  margin: 0;
+  accent-color: #4f46e5;
+}
+
+.demo-header {
+  flex-shrink: 0;
+  margin: 0 0 1rem;
+}
+
+.demo-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.demo-subtitle {
+  margin: 0.35rem 0 0;
+  color: #5c6578;
+  font-size: 0.875rem;
+}
+
+.demo-theme-hint {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: #5c6578;
+  background: #fff;
+  border: 1px dashed #c8ceda;
+  border-radius: 6px;
+}
+
+.demo-theme-hint code {
+  font-size: 0.8125rem;
+}
+
+.demo-subtitle code {
+  font-size: 0.8125rem;
+  padding: 0.1em 0.35em;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+}
+
+.demo-banner {
+  flex-shrink: 0;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  line-height: 1.5;
+  font-size: 0.875rem;
+}
+
+.demo-banner--warn {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+}
+
+.demo-banner code {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8125rem;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.demo-scenario {
+  flex-shrink: 0;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #e2e6ef;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.demo-scenario-kicker {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4f46e5;
+}
+
+.demo-scenario-title {
+  margin: 0.2rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.demo-scenario-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-scenario-tags li {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #4338ca;
+  background: #eef2ff;
+  border-radius: 4px;
+}
+
+.demo-scenario-desc {
+  margin: 0.65rem 0 0;
+  color: #5c6578;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.demo-scenario-key {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: #5c6578;
+}
+
+.demo-scenario-key code {
+  font-size: 0.8125rem;
+  padding: 0.1em 0.35em;
+  background: #f4f5f7;
+  border-radius: 4px;
+}
+
+/* Flex child so SettingsPage layout-height/editor-height 100% fill remaining viewport */
+.demo-editor-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+</style>

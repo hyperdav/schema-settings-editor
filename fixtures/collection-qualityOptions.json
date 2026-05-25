@@ -1,0 +1,18 @@
+{
+  "key": "qualityOptions",
+  "raw": [
+    { "name": "Like New", "percentOff": 10, "sortOrder": 0 },
+    { "name": "Good", "percentOff": 25, "sortOrder": 1 }
+  ],
+  "editorSchema": {
+    "editor": "table",
+    "tableLayout": "collection",
+    "sortable": true,
+    "minListCount": 1,
+    "columns": [
+      { "property": "name", "header": "Name", "input": "text" },
+      { "property": "percentOff", "header": "% Off", "input": "number" }
+    ]
+  },
+  "constraints": { "optionalListKeys": [] }
+}

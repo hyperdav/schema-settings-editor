@@ -1,0 +1,27 @@
+{
+  "name": "@hyperdav/schema-settings-editor-vue",
+  "version": "0.1.0",
+  "description": "Vue 3 UI for schema-driven settings editor",
+  "type": "module",
+  "main": "./dist/schema-settings-editor-vue.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@hyperdav/schema-settings-editor": "file:../schema-settings-editor"
+  },
+  "devDependencies": {
+    "@hyperdav/schema-settings-editor": "file:../schema-settings-editor",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vue": "^3.5.13"
+  }
+}

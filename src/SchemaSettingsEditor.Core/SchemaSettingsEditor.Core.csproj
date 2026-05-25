@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SchemaSettingsEditor.Core</RootNamespace>
+    <Description>Schema-driven settings editor contract, validation, and sanitization.</Description>
+    <PackageId>SchemaSettingsEditor.Core</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>hyperdav</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/hyperdav/schema-settings-editor</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/hyperdav/schema-settings-editor</RepositoryUrl>
+  </PropertyGroup>
+
+</Project>

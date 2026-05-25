@@ -1,0 +1,6 @@
+/**
+ * Full default bundle: layout (required structure) + theme (optional look).
+ * Hosts: import layout only for BYO theme, or this file for both.
+ */
+@import './settings-editor.layout.css';
+@import './settings-editor.theme.css';

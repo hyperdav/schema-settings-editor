@@ -1,0 +1,32 @@
+{
+  "name": "@hyperdav/schema-settings-editor",
+  "version": "0.1.0",
+  "description": "Schema-driven settings editor engine (hydrate/serialize, field defs)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hyperdav/schema-settings-editor.git",
+    "directory": "packages/schema-settings-editor"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

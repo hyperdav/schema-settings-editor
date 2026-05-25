@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SchemaSettingsEditor.AspNetCore</RootNamespace>
+    <Description>ASP.NET Core helpers for schema-driven settings APIs.</Description>
+    <PackageId>SchemaSettingsEditor.AspNetCore</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>hyperdav</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/hyperdav/schema-settings-editor</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/hyperdav/schema-settings-editor</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\SchemaSettingsEditor.Core\SchemaSettingsEditor.Core.csproj" />
+  </ItemGroup>
+
+</Project>

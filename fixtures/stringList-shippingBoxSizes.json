@@ -1,0 +1,11 @@
+{
+  "key": "shippingBoxSizes",
+  "raw": ["Small", "Medium", "Large"],
+  "editorSchema": {
+    "editor": "stringList",
+    "minListCount": 1
+  },
+  "constraints": { "optionalListKeys": [] },
+  "serialized": ["Small", "Medium", "Large"],
+  "linesAfterHydrate": "Small\nMedium\nLarge"
+}

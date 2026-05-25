@@ -1,0 +1,6 @@
+@SettingsEditor.Demo.Api_HostAddress = http://localhost:5273
+
+GET {{SettingsEditor.Demo.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

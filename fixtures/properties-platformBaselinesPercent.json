@@ -1,0 +1,15 @@
+{
+  "key": "platformBaselinesPercent",
+  "raw": { "Ebay": 100, "Wholesale": 80, "Bulk": 70 },
+  "editorSchema": {
+    "editor": "table",
+    "tableLayout": "properties",
+    "minListCount": 1,
+    "properties": [
+      { "key": "Ebay", "header": "Ebay", "input": "number" },
+      { "key": "Wholesale", "header": "Wholesale", "input": "number" },
+      { "key": "Bulk", "header": "Bulk", "input": "number" }
+    ]
+  },
+  "constraints": { "optionalListKeys": [] }
+}

@@ -1,0 +1,229 @@
+/**
+ * Default theme (colors, borders). Skipped when .sse-settings-page.sse--no-theme
+ */
+.sse-settings-page:not(.sse--no-theme) {
+  --sse-font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --sse-color-bg: #f0f2f5;
+  --sse-color-surface: #ffffff;
+  --sse-color-border: #e2e6ef;
+  --sse-color-border-strong: #c8ceda;
+  --sse-color-text: #1a1d26;
+  --sse-color-muted: #5c6578;
+  --sse-color-primary: #4f46e5;
+  --sse-color-primary-hover: #4338ca;
+  --sse-color-primary-soft: #eef2ff;
+  --sse-color-danger: #b91c1c;
+  --sse-color-danger-soft: #fef2f2;
+  --sse-color-success: #15803d;
+  --sse-color-success-soft: #f0fdf4;
+  --sse-radius: 8px;
+  --sse-radius-sm: 6px;
+  --sse-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+
+  font-family: var(--sse-font);
+  color: var(--sse-color-text);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-nav button {
+  color: var(--sse-color-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--sse-radius-sm);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-nav button:hover {
+  background: var(--sse-color-surface);
+  color: var(--sse-color-text);
+  border-color: var(--sse-color-border);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-nav button.active {
+  color: var(--sse-color-primary);
+  background: var(--sse-color-primary-soft);
+  border-color: #c7d2fe;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-editor {
+  background: var(--sse-color-surface);
+  border: 1px solid var(--sse-color-border);
+  border-radius: var(--sse-radius);
+  box-shadow: var(--sse-shadow);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-editor-header {
+  border-bottom: 1px solid var(--sse-color-border);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-hide-inactive {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--sse-color-muted);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-label {
+  color: var(--sse-color-text);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-note {
+  color: var(--sse-color-muted);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-status {
+  color: var(--sse-color-muted);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-error {
+  color: var(--sse-color-danger);
+  background: var(--sse-color-danger-soft);
+  border: 1px solid #fecaca;
+  border-radius: var(--sse-radius-sm);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-saved {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sse-color-success);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-input,
+.sse-settings-page:not(.sse--no-theme) .sse-textarea,
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='text'],
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='number'] {
+  color: var(--sse-color-text);
+  background: var(--sse-color-surface);
+  border: 1px solid var(--sse-color-border-strong);
+  border-radius: var(--sse-radius-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-input:focus,
+.sse-settings-page:not(.sse--no-theme) .sse-textarea:focus,
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='text']:focus,
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='number']:focus {
+  outline: none;
+  border-color: var(--sse-color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='checkbox'] {
+  accent-color: var(--sse-color-primary);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-table-wrap {
+  border: 1px solid var(--sse-color-border);
+  border-radius: var(--sse-radius-sm);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-table th,
+.sse-settings-page:not(.sse--no-theme) .sse-table td {
+  border-bottom: 1px solid var(--sse-color-border);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sse-color-muted);
+  background: #f8f9fc;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-table tbody tr:hover td {
+  background: #fafbff;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-table--key-value .sse-readonly {
+  font-weight: 500;
+  color: var(--sse-color-text);
+  background: #fafbff;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-color-swatch {
+  border: 1px solid var(--sse-color-border-strong);
+  border-radius: var(--sse-radius-sm);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-color-hex {
+  color: var(--sse-color-text);
+  background: var(--sse-color-surface);
+  border: 1px solid var(--sse-color-border-strong);
+  border-radius: var(--sse-radius-sm);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-color-hex:focus {
+  outline: none;
+  border-color: var(--sse-color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-btn {
+  border-radius: var(--sse-radius-sm);
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-btn:disabled {
+  opacity: 0.55;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-btn--primary {
+  color: #fff;
+  background: var(--sse-color-primary);
+  border-color: var(--sse-color-primary);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-btn--primary:hover:not(:disabled) {
+  background: var(--sse-color-primary-hover);
+  border-color: var(--sse-color-primary-hover);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-btn--secondary {
+  color: var(--sse-color-text);
+  background: var(--sse-color-surface);
+  border-color: var(--sse-color-border-strong);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-btn--secondary:hover:not(:disabled) {
+  background: #f8f9fc;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-btn--ghost {
+  color: var(--sse-color-danger);
+  background: transparent;
+  border-color: transparent;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-btn--ghost:hover:not(:disabled) {
+  background: var(--sse-color-danger-soft);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-actions {
+  border-top: 1px solid var(--sse-color-border);
+  background: var(--sse-color-surface);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-actions-end {
+  margin-left: auto;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-json-view-toggle {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--sse-color-muted);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-json-view-toggle input[type='checkbox'] {
+  accent-color: var(--sse-color-primary);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-json-fallback-note code {
+  font-size: 0.8125rem;
+  padding: 0.1em 0.35em;
+  background: #f4f5f7;
+  border-radius: 4px;
+}

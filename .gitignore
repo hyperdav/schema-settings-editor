@@ -1,0 +1,25 @@
+# Build
+bin/
+obj/
+dist/
+*.tsbuildinfo
+*.db
+*.db-shm
+*.db-wal
+
+# Node
+node_modules/
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.user
+*.suo
+
+# OS
+.DS_Store
+
+# Env
+.env
+.env.local

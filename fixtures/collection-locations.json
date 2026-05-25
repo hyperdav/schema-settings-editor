@@ -1,0 +1,22 @@
+{
+  "key": "locations",
+  "raw": [
+    { "key": "WarehouseA", "value": "Warehouse A", "binRacks": ["A1", "A2"] }
+  ],
+  "editorSchema": {
+    "editor": "table",
+    "tableLayout": "collection",
+    "hideKeyColumn": true,
+    "nestedStringListProperty": "binRacks",
+    "minListCount": 1,
+    "columns": [
+      { "property": "value", "header": "Location", "input": "text" }
+    ]
+  },
+  "constraints": { "optionalListKeys": [] },
+  "rowKeyStrategy": "slugFromValue",
+  "serializeInput": {
+    "rows": [{ "value": "New Location", "key": "", "binRacks": ["R1"] }]
+  },
+  "serializeExpected": [{ "key": "NewLocation", "value": "New Location", "binRacks": ["R1"] }]
+}
