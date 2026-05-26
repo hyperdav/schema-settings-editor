@@ -5,7 +5,9 @@
   "type": "module",
   "main": "./dist/schema-settings-editor-vue.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch"
@@ -15,7 +17,9 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@hyperdav/schema-settings-editor": "file:../schema-settings-editor"
+    "@hyperdav/schema-settings-editor": "file:../schema-settings-editor",
+    "sortablejs": "1.14.0",
+    "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
     "@hyperdav/schema-settings-editor": "file:../schema-settings-editor",

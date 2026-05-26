@@ -58,7 +58,7 @@ public static class SettingsDocumentSanitizer
                 rows.Add(row);
         }
 
-        if (schema.Sortable && schema.NestedStringListProperty == null)
+        if (schema.Sortable && schema.NestedStringListProperty == null && schema.NestedProperty == null)
             rows = rows.OrderBy(r => GetSortOrder(r)).ToList();
 
         return JsonSerializer.SerializeToElement(rows);
@@ -82,12 +82,23 @@ public static class SettingsDocumentSanitizer
             }
         }
 
-        if (schema.NestedStringListProperty != null &&
-            row.TryGetProperty(schema.NestedStringListProperty, out var nested) &&
+        var nestedProp = schema.NestedProperty ?? schema.NestedStringListProperty;
+        if (nestedProp != null &&
+            row.TryGetProperty(nestedProp, out var nested) &&
             nested.ValueKind == JsonValueKind.Array &&
-            nested.EnumerateArray().Any(x =>
-                x.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(x.GetString())))
-            return true;
+            nested.GetArrayLength() > 0)
+        {
+            if (schema.NestedEditor?.Editor == "stringList" || schema.NestedStringListProperty != null)
+            {
+                if (nested.EnumerateArray().Any(x =>
+                        x.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(x.GetString())))
+                    return true;
+            }
+            else
+            {
+                return true;
+            }
+        }
 
         return false;
     }

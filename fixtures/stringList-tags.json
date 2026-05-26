@@ -1,0 +1,8 @@
+{
+  "key": "tags",
+  "raw": ["vintage", "sale"],
+  "editorSchema": { "editor": "stringList" },
+  "constraints": { "optionalListKeys": ["tags"] },
+  "serialized": ["vintage", "sale", "new"],
+  "linesAfterHydrate": "vintage\nsale"
+}

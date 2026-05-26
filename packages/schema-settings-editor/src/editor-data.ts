@@ -1,4 +1,17 @@
 import { formatLabel } from './format.js';
+import {
+  buildNestedFieldDef,
+  defaultNestedRaw,
+  getNestedEditorConfig,
+  hasNestedEditor,
+  nestedValueHasContent,
+  type NestedEditorConfig,
+} from './nested-editor.js';
+import {
+  columnValueHasContent,
+  isValidTemporalValue,
+  normalizeTemporalStored,
+} from './temporal-input.js';
 import type {
   EditorDataOptions,
   FieldDef,
@@ -7,6 +20,23 @@ import type {
   SettingsColumnSchema,
   TableRow,
 } from './types.js';
+
+export { getNestedEditorConfig, hasNestedEditor, buildNestedFieldDef } from './nested-editor.js';
+export type { NestedEditorConfig } from './nested-editor.js';
+
+export function serializeNestedValue(
+  parentLabel: string,
+  config: NestedEditorConfig,
+  raw: unknown,
+): SerializeResult {
+  const field = buildNestedFieldDef(parentLabel, config.property, config.schema);
+  hydrateField(field, raw);
+  const result = serializeField(field);
+  if (!result.ok) {
+    return { ok: false, message: `${result.message} (${parentLabel})` };
+  }
+  return result;
+}
 
 function inferLocationKeyFromValue(value: unknown, existingKey?: string): string {
   const ex = existingKey != null ? String(existingKey).trim() : '';
@@ -67,36 +97,27 @@ function collectionRowsFitSchema(rows: TableRow[], columns: SettingsColumnSchema
   });
 }
 
-function hasPrimaryTextContent(field: FieldDef, row: TableRow): boolean {
+function rowHasColumnContent(field: FieldDef, row: TableRow): boolean {
   if (!field.columns || !row) return false;
-  return field.columns.some((col) => {
-    if (col.input !== 'text') return false;
-    const v = row[col.property];
-    return v != null && String(v).trim() !== '';
-  });
-}
-
-function nestedListHasContent(row: TableRow, nestedProp?: string): boolean {
-  if (!nestedProp || !row) return false;
-  const arr = row[nestedProp];
-  return (
-    Array.isArray(arr) &&
-    arr.some((x) => x != null && String(x).trim() !== '')
+  return field.columns.some((col) =>
+    columnValueHasContent(col.input, row[col.property]),
   );
 }
 
 function tableRowKeeps(field: FieldDef, row: TableRow): boolean {
   if (!row || typeof row !== 'object') return false;
   if (field.softDelete && row.active === false) return true;
-  if (hasPrimaryTextContent(field, row)) return true;
-  if (nestedListHasContent(row, field.nestedStringListProperty)) return true;
+  if (rowHasColumnContent(field, row)) return true;
+  const nested = getNestedEditorConfig(field);
+  if (nested && nestedValueHasContent(row[nested.property], nested.schema)) return true;
   return false;
 }
 
 function emptyTableRow(field: FieldDef): TableRow {
   const row = emptyRow(field.columns ?? []);
-  if (field.nestedStringListProperty) {
-    row[field.nestedStringListProperty] = [];
+  const nested = getNestedEditorConfig(field);
+  if (nested) {
+    row[nested.property] = defaultNestedRaw(nested.schema) as TableRow[string];
   }
   if (field.hideKeyColumn) row.key = '';
   // New rows must be visible when soft-delete + hideInactive (active defaults false in schema)
@@ -113,6 +134,27 @@ function normalizeNestedStringList(row: TableRow, nestedProp?: string): void {
   row[nestedProp] = (row[nestedProp] as unknown[]).map((x) =>
     typeof x === 'string' ? x : String(x),
   );
+}
+
+/** Lines for nested string-list sub-editor (one item per line). */
+export function nestedStringListToLines(row: TableRow, nestedProp: string): string {
+  if (!nestedProp || !row) return '';
+  normalizeNestedStringList(row, nestedProp);
+  const arr = row[nestedProp] as string[];
+  return arr.join('\n');
+}
+
+/** Apply string-list textarea back onto a row. */
+export function applyNestedStringListLines(
+  row: TableRow,
+  nestedProp: string,
+  text: string,
+): void {
+  if (!nestedProp || !row) return;
+  row[nestedProp] = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
 }
 
 function isPlaceholderRow(row: TableRow): boolean {
@@ -164,6 +206,22 @@ function serializeColumnValue(
     }
     return { ok: true, value: n };
   }
+  if (col.input === 'date' || col.input === 'time' || col.input === 'datetime') {
+    const s = value == null ? '' : String(value).trim();
+    if (!s) return { ok: true, value: '' };
+    if (!isValidTemporalValue(s, col.input)) {
+      const label =
+        col.input === 'date' ? 'date' : col.input === 'time' ? 'time' : 'date/time';
+      return {
+        ok: false,
+        message: `Invalid ${label} ${numberLabelPrep} "${col.header}" (${fieldLabel})`,
+      };
+    }
+    return { ok: true, value: normalizeTemporalStored(s, col.input) };
+  }
+  if (col.input === 'color') {
+    return { ok: true, value: value == null ? '' : String(value) };
+  }
   return { ok: true, value };
 }
 
@@ -197,15 +255,20 @@ function hydrateCollectionTable(field: FieldDef, raw: unknown): void {
     field.rows = [];
     return;
   }
-  if (field.nestedStringListProperty) {
+  const nested = getNestedEditorConfig(field);
+  if (nested) {
     if (!Array.isArray(raw)) {
       useJsonFallback(field, raw, false);
       return;
     }
-    const nestedProp = field.nestedStringListProperty;
+    const { property: nestedProp, schema: nestedSchema } = nested;
     field.rows = raw.map((item) => {
       const row = { ...(item as TableRow) };
-      normalizeNestedStringList(row, nestedProp);
+      if (nestedSchema.editor === 'stringList') {
+        normalizeNestedStringList(row, nestedProp);
+      } else if (row[nestedProp] === undefined || row[nestedProp] === null) {
+        row[nestedProp] = defaultNestedRaw(nestedSchema);
+      }
       if (field.hideKeyColumn && row.key == null) row.key = '';
       return row;
     });
@@ -278,7 +341,7 @@ function serializeCollectionRow(
   options: EditorDataOptions,
 ): SerializeResult {
   const obj: TableRow = {};
-  const requireNumber = !field.nestedStringListProperty;
+  const requireNumber = !hasNestedEditor(field);
   for (const col of field.columns ?? []) {
     const cell = serializeColumnValue(col, row[col.property], field.label, requireNumber);
     if (!cell.ok) return cell;
@@ -289,15 +352,11 @@ function serializeCollectionRow(
     obj.value = valLt;
     obj.key = inferRowKey(options.rowKeyStrategy, valLt, row.key as string | undefined);
   }
-  if (field.nestedStringListProperty) {
-    const listProp = field.nestedStringListProperty;
-    let br: string[] = [];
-    if (Array.isArray(row[listProp])) {
-      br = (row[listProp] as unknown[])
-        .map((x) => String(x == null ? '' : x).trim())
-        .filter((s) => s.length > 0);
-    }
-    obj[listProp] = br;
+  const nested = getNestedEditorConfig(field);
+  if (nested) {
+    const serialized = serializeNestedValue(field.label, nested, row[nested.property]);
+    if (!serialized.ok) return serialized;
+    obj[nested.property] = serialized.value;
   }
   if (field.sortable && row.sortOrder != null) {
     obj.sortOrder = Number(row.sortOrder);
@@ -314,7 +373,7 @@ function serializeCollectionTable(
 ): SerializeResult {
   let rows = stripPlaceholders(field.rows ?? []);
 
-  if (field.sortable && !field.nestedStringListProperty) {
+  if (field.sortable && !hasNestedEditor(field)) {
     rewriteSortOrder(field);
     rows = stripPlaceholders(field.rows ?? []);
   }
@@ -322,7 +381,7 @@ function serializeCollectionTable(
   const out: unknown[] = [];
   for (const row of rows) {
     if (!tableRowKeeps(field, row)) continue;
-    if (field.softDelete && row.active === false && !field.nestedStringListProperty) {
+    if (field.softDelete && row.active === false && !hasNestedEditor(field)) {
       out.push({ ...row });
       continue;
     }

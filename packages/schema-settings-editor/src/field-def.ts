@@ -15,7 +15,7 @@ export function minListCountForKey(
   return 1;
 }
 
-function applyCollectionFlags(def: FieldDef): void {
+export function applyCollectionFlags(def: FieldDef): void {
   if (def.tableLayout === 'collection') {
     def.allowHardDelete = !def.softDelete;
     if (def.allowAddRow == null) def.allowAddRow = true;

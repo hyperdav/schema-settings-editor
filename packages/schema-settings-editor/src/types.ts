@@ -1,4 +1,11 @@
-export type ColumnInput = 'text' | 'number' | 'boolean' | 'color';
+export type ColumnInput =
+  | 'text'
+  | 'number'
+  | 'boolean'
+  | 'color'
+  | 'date'
+  | 'time'
+  | 'datetime';
 
 export interface SettingsColumnSchema {
   property: string;
@@ -20,7 +27,12 @@ export interface SettingsKeyEditorSchema {
   sortable?: boolean;
   softDelete?: boolean;
   hideKeyColumn?: boolean;
+  /** @deprecated Prefer nestedProperty + nestedEditor ({ editor: 'stringList' }). */
   nestedStringListProperty?: string;
+  /** Row property edited in the sub-dialog (one level only). */
+  nestedProperty?: string;
+  /** Editor schema for nestedProperty (must not define further nesting). */
+  nestedEditor?: SettingsKeyEditorSchema;
   allowAddRow?: boolean;
   minListCount?: number;
 }

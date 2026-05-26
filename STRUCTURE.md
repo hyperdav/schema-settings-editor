@@ -160,6 +160,8 @@ tests/SchemaSettingsEditor.Core.Tests/
 
 Run: `dotnet test` from repo root.
 
+**JSON parity checklist** (client settings document only): see [`packages/README.md`](packages/README.md) § *JSON editor parity vs inventory*.
+
 ---
 
 ## `packages/` — npm packages (frontend source)
@@ -205,7 +207,7 @@ Wires libraries together for local try-out. Replace this in a real host (e.g. in
 demo/
 ├── SettingsEditor.Demo.Api/             # ASP.NET Core API :5273
 │   ├── Program.cs                       # DI, SQLite, schema provider
-│   ├── DemoSchemaProvider.cs            # keys: tags, consignors, …
+│   ├── DemoSchemaProvider.cs            # tags, consignors, platformBaselinesPercent, …
 │   └── Controllers/
 │       └── SettingsController.cs        # extends SettingsControllerBase
 └── SettingsEditor.Demo.Web/             # Vite + Vue :5173
@@ -223,10 +225,14 @@ Copied from inventory shapes; not loaded at runtime by default.
 
 | File | Kind |
 |------|------|
+| `stringList-tags.json` | optional string list |
 | `stringList-shippingBoxSizes.json` | string list |
+| `collection-sourceFilters.json` | soft-delete collection |
 | `collection-qualityOptions.json` | collection table |
+| `collection-consignors.json` | color + number columns |
 | `properties-platformBaselinesPercent.json` | properties object |
 | `collection-locations.json` | collection + nested data |
+| `properties-uiSettings.json` | boolean properties |
 
 ---
 

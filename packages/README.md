@@ -62,7 +62,7 @@ Hooks are `sse-*` classes (e.g. `.sse-editor-header-top`, `.sse-editor-header-ac
 | Configure | How |
 |-----------|-----|
 | Layout size | `--sse-panel-width`, `--sse-nav-width`; optional `--sse-editor-height` + `--sse-layout-height` with `.sse-editor--fixed` |
-| Props | `panel-width`, `editor-height`, `layout-height`, `fixed-panel`, `use-default-theme` |
+| Props | `panel-width`, `editor-height`, `layout-height`, `fixed-panel`, `use-default-theme`, `show-banners` (default on; emits `message` for custom UI) |
 | Panel modes | **Flow** (default): omit `editor-height` / `fixed-panel` — panel grows with content, footer after body, host may scroll. **Fixed**: set `fixed-panel` + `layout-height` + `editor-height` (often `100%` inside a flex host) — `.sse-editor-body` scrolls, footer pinned |
 | Theme only | Override `--sse-color-*` or replace theme with host CSS on `sse-*` classes |
 | Demo shell | External styles in `demo/SettingsEditor.Demo.Web/src/App.vue` — see **Viewport fill** below |
@@ -97,7 +97,25 @@ This regressed several times in the demo. Keep this checklist before changing la
 
 **Demo reference** — `demo/SettingsEditor.Demo.Web/src/App.vue` (search `demo-editor-host--fill`, `demo-app--panel-fill`).
 
-Optional later: theme preset package, or document ngVue3 wrapper class (`.settings-vue-host`) for inventory.
+### JSON editor parity vs inventory (client settings only)
+
+Reference: inventory [`settings.md`](https://github.com/hyperdav/inventory-app/blob/main/SHSInventory.Api/ClientApp/docs/settings.md) (do not edit inventory from this repo).
+
+| Feature | Status in this repo |
+|---------|---------------------|
+| `stringList`, `table` collection/properties | Done |
+| `softDelete`, hide inactive, hard delete | Done |
+| `optionalListKeys` / `minListCount` | Done |
+| JSON fallback + JSON view toggle | Done |
+| `sortable` + drag reorder + `rewriteSortOrder` | Done ([vuedraggable](https://github.com/SortableJS/Vue.Draggable) handle on tbody rows) |
+| Nested sub-dialog (`nestedProperty` + `nestedEditor`, or `nestedStringListProperty`) | Done (`NestedEditorDialog` + `FieldEditorBody`; one level; reuses string list / table editors) |
+| `hideKeyColumn` + `slugFromValue` | Done (engine + `rowKeyStrategies` on `SettingsPage`) |
+| Nav `note` / `columnHeaders` | Done (`notes`, `columnHeaders` props → `buildFieldDefs`) |
+| All inventory JSON keys in one demo | Partial — demo adds `platformBaselinesPercent`, `itemTypes`; fixtures cover more shapes |
+| Demo `columnHeaders` / `notes` | Done (`App.vue` → `SettingsPage`; consignors overrides) |
+| Entity panels (consignors/vendors tables) | Later — separate API, not JSON document |
+| Integrations / personal settings tabs | Later — host-only |
+| Inventory ngVue3 wire-up | Phase 5 |
 
 ## Rules
 

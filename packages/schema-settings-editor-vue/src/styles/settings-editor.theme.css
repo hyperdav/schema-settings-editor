@@ -80,16 +80,38 @@
   border-radius: var(--sse-radius-sm);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-saved {
-  font-size: 0.875rem;
-  font-weight: 500;
+.sse-settings-page:not(.sse--no-theme) .sse-banner--error {
+  color: var(--sse-color-danger);
+  background: var(--sse-color-danger-soft);
+  border: 1px solid #fecaca;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-banner--success {
   color: var(--sse-color-success);
+  background: var(--sse-color-success-soft);
+  border: 1px solid #bbf7d0;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-banner-dismiss {
+  color: inherit;
+  opacity: 0.65;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-banner-dismiss:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.06);
 }
 
 .sse-settings-page:not(.sse--no-theme) .sse-input,
 .sse-settings-page:not(.sse--no-theme) .sse-textarea,
 .sse-settings-page:not(.sse--no-theme) .sse-table input[type='text'],
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='number'] {
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='number'],
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='date'],
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='time'],
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='datetime-local'],
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='date'],
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='time'],
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='datetime-local'] {
   color: var(--sse-color-text);
   background: var(--sse-color-surface);
   border: 1px solid var(--sse-color-border-strong);
@@ -100,7 +122,13 @@
 .sse-settings-page:not(.sse--no-theme) .sse-input:focus,
 .sse-settings-page:not(.sse--no-theme) .sse-textarea:focus,
 .sse-settings-page:not(.sse--no-theme) .sse-table input[type='text']:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='number']:focus {
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='number']:focus,
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='date']:focus,
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='time']:focus,
+.sse-settings-page:not(.sse--no-theme) .sse-table input[type='datetime-local']:focus,
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='date']:focus,
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='time']:focus,
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='datetime-local']:focus {
   outline: none;
   border-color: var(--sse-color-primary);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
@@ -110,9 +138,23 @@
   accent-color: var(--sse-color-primary);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table-wrap {
+.sse-settings-page:not(.sse--no-theme) .sse-table-wrap,
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table-wrap {
   border: 1px solid var(--sse-color-border);
   border-radius: var(--sse-radius-sm);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table th,
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table td {
+  border-bottom: 1px solid var(--sse-color-border);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table tbody tr:hover td {
+  background: #fafbff;
 }
 
 .sse-settings-page:not(.sse--no-theme) .sse-table th,
@@ -120,7 +162,22 @@
   border-bottom: 1px solid var(--sse-color-border);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table thead th {
+.sse-settings-page:not(.sse--no-theme) .sse-table thead th,
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sse-color-muted);
+  background: #f8f9fc;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-table thead th.sse-cell-nested,
+.sse-settings-page:not(.sse--no-theme) .sse-table thead th.sse-cell-actions,
+.sse-settings-page:not(.sse--no-theme) .sse-table thead th.sse-cell-drag,
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table thead th.sse-cell-nested,
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table thead th.sse-cell-actions,
+.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table thead th.sse-cell-drag {
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -226,4 +283,24 @@
   padding: 0.1em 0.35em;
   background: #f4f5f7;
   border-radius: 4px;
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-drag-handle {
+  color: var(--sse-color-muted);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-nested-count {
+  color: var(--sse-color-muted);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-dialog {
+  color: var(--sse-color-text);
+  background: var(--sse-color-surface);
+  border: 1px solid var(--sse-color-border);
+  border-radius: var(--sse-radius);
+  box-shadow: var(--sse-shadow);
+}
+
+.sse-settings-page:not(.sse--no-theme) .sse-dialog-hint {
+  color: var(--sse-color-muted);
 }

@@ -1,0 +1,23 @@
+{
+  "key": "uiSettings",
+  "raw": {
+    "hideNavStepsCombined": false
+  },
+  "editorSchema": {
+    "editor": "table",
+    "tableLayout": "properties",
+    "allowAddRow": false,
+    "minListCount": 1,
+    "properties": [
+      {
+        "key": "hideNavStepsCombined",
+        "header": "Hide Nav Steps Combined",
+        "input": "boolean"
+      }
+    ]
+  },
+  "constraints": { "optionalListKeys": [] },
+  "serialized": {
+    "hideNavStepsCombined": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "key": "consignors",
+  "parentEditorSchema": {
+    "editor": "table",
+    "tableLayout": "collection",
+    "nestedProperty": "feeTiers",
+    "nestedEditor": {
+      "editor": "table",
+      "tableLayout": "collection",
+      "sortable": true,
+      "columns": [
+        { "property": "label", "header": "Tier", "input": "text" },
+        { "property": "percent", "header": "%", "input": "number" },
+        { "property": "active", "header": "Active", "input": "boolean" }
+      ]
+    },
+    "columns": [
+      { "property": "name", "header": "Name", "input": "text" }
+    ]
+  },
+  "row": {
+    "name": "Acme",
+    "feeTiers": [
+      { "label": "Standard", "percent": 60, "active": true, "sortOrder": 0 },
+      { "label": "Premium", "percent": 70, "active": true, "sortOrder": 1 }
+    ]
+  },
+  "mutate": {
+    "feeTiers": [
+      { "label": "Standard", "percent": 55, "active": true, "sortOrder": 0 },
+      { "label": "Premium", "percent": 72, "active": false, "sortOrder": 1 }
+    ]
+  },
+  "serializedFeeTiers": [
+    { "label": "Standard", "percent": 55, "active": true, "sortOrder": 0 },
+    { "label": "Premium", "percent": 72, "active": false, "sortOrder": 1 }
+  ]
+}

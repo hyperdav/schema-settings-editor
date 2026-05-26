@@ -10,13 +10,56 @@ const showDemoChrome = ref(true);
 /** Fill remaining viewport (pinned footer). Off = panel height follows content. */
 const fillViewportHeight = ref(false);
 
-const keys = ['tags', 'sourceFilters', 'consignors', 'platformPercent', 'locations'];
+const keys = [
+  'tags',
+  'shippingBoxSizes',
+  'sourceFilters',
+  'qualityOptions',
+  'consignors',
+  'madeInUsaOverrides',
+  'platformPercent',
+  'platformBaselinesPercent',
+  'itemTypes',
+  'scheduleSlots',
+  'uiSettings',
+  'locations',
+];
+
 const labels: Record<string, string> = {
   tags: 'Tags',
+  shippingBoxSizes: 'Shipping box sizes',
   sourceFilters: 'Source filters',
+  qualityOptions: 'Quality options',
   consignors: 'Consignors',
-  platformPercent: 'Platform %',
+  madeInUsaOverrides: 'Made in USA overrides',
+  platformPercent: 'Platform % (minimal)',
+  platformBaselinesPercent: 'Platform baselines %',
+  itemTypes: 'Item types',
+  scheduleSlots: 'Schedule slots',
+  uiSettings: 'UI settings',
   locations: 'Locations',
+};
+
+const notes: Record<string, string> = {
+  qualityOptions:
+    'Drag rows to set dropdown order. % Off is applied to pricing calculations.',
+  consignors:
+    'Host can override column labels via `columnHeaders`. Use Edit on Fee tiers for a nested sortable table (sub-dialog).',
+  platformBaselinesPercent:
+    'Inventory key `platformBaselinesPercent` — fixed Ebay / Wholesale / Bulk percentages.',
+  locations: 'Location key is derived from the name on save. Use Edit (N) for bin/racks per row.',
+};
+
+/** Per-key column header overrides (schema headers remain defaults). */
+const columnHeaders: Record<string, Record<string, string>> = {
+  consignors: {
+    salesPercent: 'Consignor share %',
+    color: 'Label color',
+  },
+};
+
+const rowKeyStrategies: Record<string, 'slugFromValue' | 'none'> = {
+  locations: 'slugFromValue',
 };
 
 /** Demo scenarios — what each nav tab exercises. */
@@ -36,11 +79,42 @@ const scenarios: Record<
     description:
       'Rows use an Active column to deactivate (no Remove button). Header: Hide inactive (count).',
   },
+  shippingBoxSizes: {
+    title: 'String list (required)',
+    tags: ['stringList', 'minListCount'],
+    description: 'Same editor as Tags but `minListCount` is 1 — list cannot be empty on save.',
+  },
+  qualityOptions: {
+    title: 'Sortable collection',
+    tags: ['table', 'collection', 'sortable', 'number'],
+    description: 'Drag the handle column to reorder rows; `sortOrder` is rewritten on save.',
+  },
   consignors: {
-    title: 'Rich collection (consignors-style)',
-    tags: ['table', 'collection', 'text', 'color', 'number', 'boolean', 'softDelete', 'sortable'],
+    title: 'Rich collection + nested table dialog',
+    tags: [
+      'table',
+      'collection',
+      'nestedEditor',
+      'text',
+      'color',
+      'number',
+      'boolean',
+      'softDelete',
+      'sortable',
+      'columnHeaders',
+    ],
     description:
-      'Multiple controls per row: Name, Color picker + hex, Consignor %, Active. Soft delete + hide inactive; sortOrder in data (reorder UI later).',
+      'Parent grid plus Fee tiers sub-dialog (sortable collection with % and Active). Nested editors reuse the same controls as top-level settings; no dialog inside a dialog.',
+  },
+  madeInUsaOverrides: {
+    title: 'Collection (optional empty)',
+    tags: ['table', 'collection', 'hardDelete'],
+    description: 'May save an empty table (`optionalListKeys`). Hard delete with Remove column.',
+  },
+  uiSettings: {
+    title: 'Properties (boolean)',
+    tags: ['table', 'properties', 'boolean'],
+    description: 'Single-row properties object — fixed keys from schema, no add row.',
   },
   platformPercent: {
     title: 'Properties table (object)',
@@ -48,11 +122,28 @@ const scenarios: Record<
     description:
       'Fixed key/value rows (Retail, Wholesale). No add row or hard delete.',
   },
+  platformBaselinesPercent: {
+    title: 'Properties (inventory shape)',
+    tags: ['table', 'properties', 'numbers', 'fixture'],
+    description:
+      'Same layout as inventory `platformBaselinesPercent` (Ebay, Wholesale, Bulk). Vitest: `fixtures/properties-platformBaselinesPercent.json`.',
+  },
+  itemTypes: {
+    title: 'Sortable single-column collection',
+    tags: ['table', 'collection', 'sortable', 'text'],
+    description: 'Minimal sortable list — one text column, drag handle, `sortOrder` on save.',
+  },
+  scheduleSlots: {
+    title: 'Date / time / datetime columns',
+    tags: ['table', 'collection', 'date', 'time', 'datetime', 'sortable'],
+    description:
+      'Native date, time, and datetime-local inputs per row. Stored as ISO-style strings (time saves with seconds).',
+  },
   locations: {
     title: 'Collection + nested string list',
-    tags: ['table', 'collection', 'nestedStringList', 'hardDelete'],
+    tags: ['table', 'collection', 'nestedStringList', 'hideKeyColumn', 'slugFromValue'],
     description:
-      'Location rows with `binRacks` nested data (structured nested UI not in demo yet — may JSON-fallback).',
+      'Location name only in the grid; key slugified on save. Bin/racks via Edit (N) dialog (one line per rack).',
   },
 };
 
@@ -160,7 +251,9 @@ onMounted(async () => {
         :use-default-theme="useDefaultTheme"
         :fetch-settings="fetchSettings"
         :save-settings="saveSettings"
-        row-key-strategy="slugFromValue"
+        :notes="notes"
+        :column-headers="columnHeaders"
+        :row-key-strategies="rowKeyStrategies"
       />
     </div>
   </div>

@@ -1,0 +1,39 @@
+{
+  "key": "scheduleSlots",
+  "raw": [
+    {
+      "title": "Morning intake",
+      "eventDate": "2026-06-01",
+      "startTime": "09:00:00",
+      "startsAt": "2026-06-01T09:00",
+      "sortOrder": 0
+    }
+  ],
+  "editorSchema": {
+    "editor": "table",
+    "tableLayout": "collection",
+    "sortable": true,
+    "columns": [
+      { "property": "title", "header": "Title", "input": "text" },
+      { "property": "eventDate", "header": "Date", "input": "date" },
+      { "property": "startTime", "header": "Start time", "input": "time" },
+      { "property": "startsAt", "header": "Starts at", "input": "datetime" }
+    ]
+  },
+  "constraints": { "optionalListKeys": [] },
+  "serialized": [
+    {
+      "title": "Morning intake",
+      "eventDate": "2026-06-15",
+      "startTime": "10:30:00",
+      "startsAt": "2026-06-15T10:30",
+      "sortOrder": 0
+    }
+  ],
+  "mutate": {
+    "rowIndex": 0,
+    "eventDate": "2026-06-15",
+    "startTime": "10:30",
+    "startsAt": "2026-06-15T10:30"
+  }
+}

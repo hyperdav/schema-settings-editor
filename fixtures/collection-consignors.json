@@ -1,0 +1,40 @@
+{
+  "key": "consignors",
+  "raw": [
+    {
+      "name": "Acme",
+      "color": "#4f46e5",
+      "salesPercent": 60,
+      "active": true,
+      "sortOrder": 0
+    }
+  ],
+  "editorSchema": {
+    "editor": "table",
+    "tableLayout": "collection",
+    "softDelete": true,
+    "sortable": true,
+    "minListCount": 1,
+    "columns": [
+      { "property": "name", "header": "Name", "input": "text" },
+      { "property": "color", "header": "Color", "input": "color" },
+      { "property": "salesPercent", "header": "Consignor %", "input": "number" },
+      { "property": "active", "header": "Active", "input": "boolean" }
+    ]
+  },
+  "constraints": { "optionalListKeys": [] },
+  "serialized": [
+    {
+      "name": "Acme",
+      "color": "#ff0000",
+      "salesPercent": 55,
+      "active": true,
+      "sortOrder": 0
+    }
+  ],
+  "mutate": {
+    "rowIndex": 0,
+    "color": "#ff0000",
+    "salesPercent": 55
+  }
+}

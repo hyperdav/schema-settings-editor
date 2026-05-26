@@ -12,6 +12,9 @@ public sealed class SettingsKeyEditorSchema
     public bool SoftDelete { get; set; }
     public bool HideKeyColumn { get; set; }
     public string? NestedStringListProperty { get; set; }
+    /// <summary>Row property edited in a sub-dialog (one level; no nested dialog inside).</summary>
+    public string? NestedProperty { get; set; }
+    public SettingsKeyEditorSchema? NestedEditor { get; set; }
     public bool AllowAddRow { get; set; } = true;
     public int? MinListCount { get; set; }
 }

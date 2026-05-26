@@ -37,27 +37,84 @@ using (var scope = app.Services.CreateScope())
     var store = scope.ServiceProvider.GetRequiredService<SchemaSettingsEditor.Core.Storage.ISettingsDocumentStore>();
     var existing = await store.GetSettingsAsync();
 
-    var consignorsSeed = JsonSerializer.SerializeToElement(new[]
+    var consignorsSeed = ConsignorSeedData.ToJsonElement();
+
+    static bool ConsignorsNeedFeeTiersMigration(JsonElement consignors)
     {
-        new { name = "Acme Consignment", color = "#6290c5", salesPercent = 60, active = true, sortOrder = 0 },
-        new { name = "Vintage Alley", color = "#6ea770", salesPercent = 55, active = true, sortOrder = 1 },
-        new { name = "Former Partner", color = "#c15252", salesPercent = 50, active = false, sortOrder = 2 },
-    });
+        if (consignors.ValueKind != JsonValueKind.Array) return true;
+        foreach (var row in consignors.EnumerateArray())
+        {
+            if (row.ValueKind != JsonValueKind.Object) continue;
+            if (!row.TryGetProperty("feeTiers", out var tiers) || tiers.ValueKind != JsonValueKind.Array)
+                return true;
+            foreach (var tier in tiers.EnumerateArray())
+            {
+                if (tier.ValueKind != JsonValueKind.Object) return true;
+                if (!tier.TryGetProperty("label", out var label) ||
+                    label.ValueKind != JsonValueKind.String ||
+                    string.IsNullOrWhiteSpace(label.GetString()))
+                    return true;
+            }
+        }
+        return false;
+    }
 
     if (existing.Count == 0)
     {
         var defaults = new Dictionary<string, JsonElement>(StringComparer.Ordinal)
         {
             ["tags"] = JsonSerializer.SerializeToElement(new[] { "demo", "sample" }),
+            ["shippingBoxSizes"] = JsonSerializer.SerializeToElement(new[] { "Small", "Medium", "Large" }),
             ["sourceFilters"] = JsonSerializer.SerializeToElement(new[]
             {
                 new { filter = "default", active = true },
             }),
+            ["qualityOptions"] = JsonSerializer.SerializeToElement(new[]
+            {
+                new { name = "Like New", percentOff = 10, sortOrder = 0 },
+                new { name = "Good", percentOff = 25, sortOrder = 1 },
+            }),
             ["consignors"] = consignorsSeed,
+            ["madeInUsaOverrides"] = JsonSerializer.SerializeToElement(Array.Empty<object>()),
             ["platformPercent"] = JsonSerializer.SerializeToElement(new
             {
                 retail = 100,
                 wholesale = 80,
+            }),
+            ["platformBaselinesPercent"] = JsonSerializer.SerializeToElement(new
+            {
+                Ebay = 100,
+                Wholesale = 80,
+                Bulk = 70,
+            }),
+            ["itemTypes"] = JsonSerializer.SerializeToElement(new[]
+            {
+                new { name = "Furniture", sortOrder = 0 },
+                new { name = "Clothing", sortOrder = 1 },
+                new { name = "Misc", sortOrder = 2 },
+            }),
+            ["uiSettings"] = JsonSerializer.SerializeToElement(new
+            {
+                hideNavStepsCombined = false,
+            }),
+            ["scheduleSlots"] = JsonSerializer.SerializeToElement(new[]
+            {
+                new
+                {
+                    title = "Morning intake",
+                    eventDate = "2026-06-01",
+                    startTime = "09:00:00",
+                    startsAt = "2026-06-01T09:00",
+                    sortOrder = 0,
+                },
+                new
+                {
+                    title = "Afternoon pickup",
+                    eventDate = "2026-06-02",
+                    startTime = "14:30:00",
+                    startsAt = "2026-06-02T14:30",
+                    sortOrder = 1,
+                },
             }),
             ["locations"] = JsonSerializer.SerializeToElement(new[]
             {
@@ -66,10 +123,79 @@ using (var scope = app.Services.CreateScope())
         };
         await store.SaveSettingsAsync(defaults);
     }
-    else if (!existing.ContainsKey("consignors"))
+    else
     {
-        existing["consignors"] = consignorsSeed;
-        await store.SaveSettingsAsync(existing);
+        var changed = false;
+        if (!existing.ContainsKey("consignors"))
+        {
+            existing["consignors"] = consignorsSeed;
+            changed = true;
+        }
+        else if (ConsignorsNeedFeeTiersMigration(existing["consignors"]))
+        {
+            existing["consignors"] = consignorsSeed;
+            changed = true;
+        }
+        if (!existing.ContainsKey("shippingBoxSizes"))
+        {
+            existing["shippingBoxSizes"] = JsonSerializer.SerializeToElement(new[] { "Small", "Medium", "Large" });
+            changed = true;
+        }
+        if (!existing.ContainsKey("qualityOptions"))
+        {
+            existing["qualityOptions"] = JsonSerializer.SerializeToElement(new[]
+            {
+                new { name = "Like New", percentOff = 10, sortOrder = 0 },
+                new { name = "Good", percentOff = 25, sortOrder = 1 },
+            });
+            changed = true;
+        }
+        if (!existing.ContainsKey("madeInUsaOverrides"))
+        {
+            existing["madeInUsaOverrides"] = JsonSerializer.SerializeToElement(Array.Empty<object>());
+            changed = true;
+        }
+        if (!existing.ContainsKey("uiSettings"))
+        {
+            existing["uiSettings"] = JsonSerializer.SerializeToElement(new { hideNavStepsCombined = false });
+            changed = true;
+        }
+        if (!existing.ContainsKey("platformBaselinesPercent"))
+        {
+            existing["platformBaselinesPercent"] = JsonSerializer.SerializeToElement(new
+            {
+                Ebay = 100,
+                Wholesale = 80,
+                Bulk = 70,
+            });
+            changed = true;
+        }
+        if (!existing.ContainsKey("itemTypes"))
+        {
+            existing["itemTypes"] = JsonSerializer.SerializeToElement(new[]
+            {
+                new { name = "Furniture", sortOrder = 0 },
+                new { name = "Clothing", sortOrder = 1 },
+            });
+            changed = true;
+        }
+        if (!existing.ContainsKey("scheduleSlots"))
+        {
+            existing["scheduleSlots"] = JsonSerializer.SerializeToElement(new[]
+            {
+                new
+                {
+                    title = "Morning intake",
+                    eventDate = "2026-06-01",
+                    startTime = "09:00:00",
+                    startsAt = "2026-06-01T09:00",
+                    sortOrder = 0,
+                },
+            });
+            changed = true;
+        }
+        if (changed)
+            await store.SaveSettingsAsync(existing);
     }
 }
 

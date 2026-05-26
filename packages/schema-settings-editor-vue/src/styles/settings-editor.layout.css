@@ -19,27 +19,43 @@
   --sse-layout-height: auto;
   --sse-editor-height: auto;
 
-  display: grid;
-  grid-template-columns: var(--sse-nav-width) minmax(0, 1fr);
-  gap: var(--sse-space-xl);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sse-space-md);
   height: var(--sse-layout-height);
   font-size: 14px;
   line-height: 1.45;
 }
 
+.sse-page-banner {
+  flex-shrink: 0;
+  padding: 0 var(--sse-space-xl);
+}
+
+.sse-settings-page-body {
+  display: grid;
+  grid-template-columns: var(--sse-nav-width) minmax(0, 1fr);
+  gap: var(--sse-space-xl);
+  align-items: start;
+  min-width: 0;
+}
+
 /* Fixed shell: flex row fills host height better than grid + % row sizing */
 .sse-settings-page--fixed {
+  min-height: 0;
+  max-height: 100%;
+}
+
+.sse-settings-page--fixed .sse-settings-page-body {
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  gap: var(--sse-space-xl);
+  flex: 1 1 0;
   min-height: 0;
-  max-height: 100%;
-  height: var(--sse-layout-height);
+  gap: var(--sse-space-xl);
 }
 
-.sse-settings-page--fixed > * {
+.sse-settings-page--fixed .sse-settings-page-body > * {
   min-height: 0;
 }
 
@@ -56,6 +72,46 @@
   min-width: 0;
   height: auto;
   max-height: none;
+}
+
+/* —— Status banners (load/save feedback) —— */
+.sse-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sse-space-md);
+  margin: 0;
+  padding: var(--sse-space-sm) calc(var(--sse-space-xl) + 1.25rem) var(--sse-space-sm)
+    var(--sse-space-md);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  border-radius: var(--sse-radius-sm, 6px);
+}
+
+.sse-banner-text {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sse-banner-dismiss {
+  position: absolute;
+  top: var(--sse-space-xs);
+  right: var(--sse-space-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--sse-radius-sm, 6px);
+  background: transparent;
 }
 
 /* —— Nav column —— */
@@ -292,6 +348,154 @@
   text-align: right;
 }
 
+.sse-table th.sse-cell-drag,
+.sse-table td.sse-cell-drag {
+  width: 2.5rem;
+  padding-left: var(--sse-space-sm);
+  padding-right: var(--sse-space-sm);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.sse-drag-handle {
+  display: inline-block;
+  margin: 0;
+  padding: var(--sse-space-xs) var(--sse-space-sm);
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+  letter-spacing: -0.15em;
+  color: var(--sse-color-muted, #5c6578);
+  background: transparent;
+  border: none;
+  border-radius: var(--sse-radius-sm, 6px);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.sse-drag-handle:hover {
+  background: rgba(79, 70, 229, 0.08);
+}
+
+.sse-drag-handle:active {
+  cursor: grabbing;
+}
+
+.sse-table th.sse-cell-nested,
+.sse-table td.sse-cell-nested {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.sse-nested-count {
+  display: inline-block;
+  margin-right: var(--sse-space-md);
+  font-size: 0.8125rem;
+}
+
+.sse-nested-edit {
+  vertical-align: middle;
+}
+
+/* Nested string list dialog */
+.sse-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sse-space-xl);
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.sse-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(96vw, 800px);
+  max-height: 85vh;
+  padding: var(--sse-space-xl);
+  overflow: hidden;
+}
+
+.sse-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sse-space-lg);
+  margin-bottom: var(--sse-space-md);
+}
+
+.sse-dialog-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.sse-dialog-hint {
+  margin: 0 0 var(--sse-space-md);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.sse-dialog-textarea {
+  flex: 1 1 auto;
+  min-height: 12rem;
+  margin-bottom: var(--sse-space-lg);
+}
+
+.sse-dialog-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sse-space-md);
+}
+
+.sse-dialog-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  margin-bottom: var(--sse-space-lg);
+}
+
+/* Keep collection headers visible above sortable tbody in nested dialog */
+.sse-table-editor--in-dialog .sse-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.sse-table-editor--in-dialog .sse-table thead {
+  display: table-header-group;
+}
+
+.sse-table-editor--in-dialog .sse-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.sse-dialog--nested-editor {
+  width: min(96vw, 920px);
+}
+
+.sse-dialog-error {
+  margin: 0 0 var(--sse-space-md);
+}
+
+.sse-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sse-space-md);
+}
+
+.sse-table input.sse-input-temporal {
+  min-width: 10.5rem;
+  max-width: 100%;
+}
+
 .sse-color-cell {
   display: flex;
   align-items: center;
@@ -350,11 +554,11 @@
 }
 
 @media (max-width: 720px) {
-  .sse-settings-page:not(.sse-settings-page--fixed) {
+  .sse-settings-page:not(.sse-settings-page--fixed) .sse-settings-page-body {
     grid-template-columns: 1fr;
   }
 
-  .sse-settings-page--fixed {
+  .sse-settings-page--fixed .sse-settings-page-body {
     flex-direction: column;
   }
 

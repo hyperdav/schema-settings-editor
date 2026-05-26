@@ -1,0 +1,22 @@
+{
+  "key": "sourceFilters",
+  "raw": [
+    { "filter": "ebay", "active": true },
+    { "filter": "retired", "active": false }
+  ],
+  "editorSchema": {
+    "editor": "table",
+    "tableLayout": "collection",
+    "softDelete": true,
+    "minListCount": 1,
+    "columns": [
+      { "property": "filter", "header": "Filter", "input": "text" },
+      { "property": "active", "header": "Active", "input": "boolean" }
+    ]
+  },
+  "constraints": { "optionalListKeys": [] },
+  "serialized": [
+    { "filter": "ebay", "active": true },
+    { "filter": "retired", "active": false }
+  ]
+}
