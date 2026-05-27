@@ -33,7 +33,7 @@ flowchart TB
 | Package | Role |
 |---------|------|
 | `@hyperdav/schema-settings-editor` | Framework-agnostic TS: field defs, hydrate, serialize |
-| `@hyperdav/schema-settings-editor-vue` | Vue 3 UI: `SettingsPage`, editors, base `settings-editor.css` |
+| `@hyperdav/schema-settings-editor-vue` | Vue 3 UI: `SettingsEditor`, `SettingsNav`, `SettingsPage` (compose), `useSettingsDocument`, editors, CSS |
 
 ## NuGet packages (`src/`)
 
@@ -53,7 +53,7 @@ Styles are split into **layout** (always on) and **theme** (optional):
 
 | File | Responsibility |
 |--------|----------------|
-| **`settings-editor.layout.css`** | Structure: nav grid, editor header toolbar (title left / hide inactive right), scroll body, pinned footer, table/color cell flex — loaded by `SettingsPage` |
+| **`settings-editor.layout.css`** | Structure: nav grid, editor header toolbar (title left / hide inactive right), scroll body, pinned footer, table/color cell flex — loaded by `SettingsPage` / `SettingsEditor` |
 | **`settings-editor.theme.css`** | Colors, borders, shadows — skipped when `use-default-theme={false}` (`.sse--no-theme`) |
 | **`settings-editor.css`** | `@import` of both (convenience bundle) |
 
@@ -63,6 +63,8 @@ Hooks are `sse-*` classes (e.g. `.sse-editor-header-top`, `.sse-editor-header-ac
 |-----------|-----|
 | Layout size | `--sse-panel-width`, `--sse-nav-width`; optional `--sse-editor-height` + `--sse-layout-height` with `.sse-editor--fixed` |
 | Props | `panel-width`, `editor-height`, `layout-height`, `fixed-panel`, `use-default-theme`, `show-banners` (default on; emits `message` for custom UI) |
+| Components | **`SettingsEditor`** — one setting key, per-tab Save + `dirty-change`; **`SettingsNav`** — optional demo nav; **`SettingsPage`** — nav + editor; **`useSettingsDocument`** — shared load/save/dirty state |
+| Per-tab save | `saveSetting(key)` serializes one key, merges into full document, PUT (same HTTP contract); `isDirty(key)` for host nav guards; `discardSetting(key)` re-hydrates from last saved `rawSettings` when the user leaves without saving |
 | Panel modes | **Flow** (default): omit `editor-height` / `fixed-panel` — panel grows with content, footer after body, host may scroll. **Fixed**: set `fixed-panel` + `layout-height` + `editor-height` (often `100%` inside a flex host) — `.sse-editor-body` scrolls, footer pinned |
 | Theme only | Override `--sse-color-*` or replace theme with host CSS on `sse-*` classes |
 | Demo shell | External styles in `demo/SettingsEditor.Demo.Web/src/App.vue` — see **Viewport fill** below |

@@ -1,7 +1,7 @@
 /**
  * Default theme (colors, borders). Skipped when .sse-settings-page.sse--no-theme
  */
-.sse-settings-page:not(.sse--no-theme) {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) {
   --sse-font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --sse-color-bg: #f0f2f5;
   --sse-color-surface: #ffffff;
@@ -24,7 +24,7 @@
   color: var(--sse-color-text);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-nav button {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-nav button {
   color: var(--sse-color-muted);
   background: transparent;
   border: 1px solid transparent;
@@ -32,86 +32,86 @@
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-nav button:hover {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-nav button:hover {
   background: var(--sse-color-surface);
   color: var(--sse-color-text);
   border-color: var(--sse-color-border);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-nav button.active {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-nav button.active {
   color: var(--sse-color-primary);
   background: var(--sse-color-primary-soft);
   border-color: #c7d2fe;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-editor {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-editor {
   background: var(--sse-color-surface);
   border: 1px solid var(--sse-color-border);
   border-radius: var(--sse-radius);
   box-shadow: var(--sse-shadow);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-editor-header {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-editor-header {
   border-bottom: 1px solid var(--sse-color-border);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-hide-inactive {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-hide-inactive {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--sse-color-muted);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-label {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-label {
   color: var(--sse-color-text);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-note {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-note {
   color: var(--sse-color-muted);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-status {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-status {
   color: var(--sse-color-muted);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-error {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-error {
   color: var(--sse-color-danger);
   background: var(--sse-color-danger-soft);
   border: 1px solid #fecaca;
   border-radius: var(--sse-radius-sm);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-banner--error {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-banner--error {
   color: var(--sse-color-danger);
   background: var(--sse-color-danger-soft);
   border: 1px solid #fecaca;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-banner--success {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-banner--success {
   color: var(--sse-color-success);
   background: var(--sse-color-success-soft);
   border: 1px solid #bbf7d0;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-banner-dismiss {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-banner-dismiss {
   color: inherit;
   opacity: 0.65;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-banner-dismiss:hover {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-banner-dismiss:hover {
   opacity: 1;
   background: rgba(0, 0, 0, 0.06);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-input,
-.sse-settings-page:not(.sse--no-theme) .sse-textarea,
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='text'],
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='number'],
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='date'],
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='time'],
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='datetime-local'],
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='date'],
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='time'],
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='datetime-local'] {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-input,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-textarea,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='text'],
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='number'],
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='date'],
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='time'],
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='datetime-local'],
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table input[type='date'],
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table input[type='time'],
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table input[type='datetime-local'] {
   color: var(--sse-color-text);
   background: var(--sse-color-surface);
   border: 1px solid var(--sse-color-border-strong);
@@ -119,51 +119,51 @@
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-input:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-textarea:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='text']:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='number']:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='date']:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='time']:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='datetime-local']:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='date']:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='time']:focus,
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table input[type='datetime-local']:focus {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-input:focus,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-textarea:focus,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='text']:focus,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='number']:focus,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='date']:focus,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='time']:focus,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='datetime-local']:focus,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table input[type='date']:focus,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table input[type='time']:focus,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table input[type='datetime-local']:focus {
   outline: none;
   border-color: var(--sse-color-primary);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table input[type='checkbox'] {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table input[type='checkbox'] {
   accent-color: var(--sse-color-primary);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table-wrap,
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table-wrap {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table-wrap,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table-wrap {
   border: 1px solid var(--sse-color-border);
   border-radius: var(--sse-radius-sm);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table th,
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table td {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table th,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table td {
   border-bottom: 1px solid var(--sse-color-border);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table tbody tr:last-child td {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table tbody tr:hover td {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table tbody tr:hover td {
   background: #fafbff;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table th,
-.sse-settings-page:not(.sse--no-theme) .sse-table td {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table th,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table td {
   border-bottom: 1px solid var(--sse-color-border);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table thead th,
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table thead th {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table thead th,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table thead th {
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -172,12 +172,12 @@
   background: #f8f9fc;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table thead th.sse-cell-nested,
-.sse-settings-page:not(.sse--no-theme) .sse-table thead th.sse-cell-actions,
-.sse-settings-page:not(.sse--no-theme) .sse-table thead th.sse-cell-drag,
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table thead th.sse-cell-nested,
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table thead th.sse-cell-actions,
-.sse-settings-page:not(.sse--no-theme) .sse-dialog .sse-table thead th.sse-cell-drag {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table thead th.sse-cell-nested,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table thead th.sse-cell-actions,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table thead th.sse-cell-drag,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table thead th.sse-cell-nested,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table thead th.sse-cell-actions,
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog .sse-table thead th.sse-cell-drag {
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -186,114 +186,114 @@
   background: #f8f9fc;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table tbody tr:last-child td {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table tbody tr:hover td {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table tbody tr:hover td {
   background: #fafbff;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-table--key-value .sse-readonly {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-table--key-value .sse-readonly {
   font-weight: 500;
   color: var(--sse-color-text);
   background: #fafbff;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-color-swatch {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-color-swatch {
   border: 1px solid var(--sse-color-border-strong);
   border-radius: var(--sse-radius-sm);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-color-hex {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-color-hex {
   color: var(--sse-color-text);
   background: var(--sse-color-surface);
   border: 1px solid var(--sse-color-border-strong);
   border-radius: var(--sse-radius-sm);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-color-hex:focus {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-color-hex:focus {
   outline: none;
   border-color: var(--sse-color-primary);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-btn {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-btn {
   border-radius: var(--sse-radius-sm);
   border: 1px solid transparent;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-btn:disabled {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-btn:disabled {
   opacity: 0.55;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-btn--primary {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-btn--primary {
   color: #fff;
   background: var(--sse-color-primary);
   border-color: var(--sse-color-primary);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-btn--primary:hover:not(:disabled) {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-btn--primary:hover:not(:disabled) {
   background: var(--sse-color-primary-hover);
   border-color: var(--sse-color-primary-hover);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-btn--secondary {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-btn--secondary {
   color: var(--sse-color-text);
   background: var(--sse-color-surface);
   border-color: var(--sse-color-border-strong);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-btn--secondary:hover:not(:disabled) {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-btn--secondary:hover:not(:disabled) {
   background: #f8f9fc;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-btn--ghost {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-btn--ghost {
   color: var(--sse-color-danger);
   background: transparent;
   border-color: transparent;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-btn--ghost:hover:not(:disabled) {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-btn--ghost:hover:not(:disabled) {
   background: var(--sse-color-danger-soft);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-actions {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-actions {
   border-top: 1px solid var(--sse-color-border);
   background: var(--sse-color-surface);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-actions-end {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-actions-end {
   margin-left: auto;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-json-view-toggle {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-json-view-toggle {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--sse-color-muted);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-json-view-toggle input[type='checkbox'] {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-json-view-toggle input[type='checkbox'] {
   accent-color: var(--sse-color-primary);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-json-fallback-note code {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-json-fallback-note code {
   font-size: 0.8125rem;
   padding: 0.1em 0.35em;
   background: #f4f5f7;
   border-radius: 4px;
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-drag-handle {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-drag-handle {
   color: var(--sse-color-muted);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-nested-count {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-nested-count {
   color: var(--sse-color-muted);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-dialog {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog {
   color: var(--sse-color-text);
   background: var(--sse-color-surface);
   border: 1px solid var(--sse-color-border);
@@ -301,6 +301,6 @@
   box-shadow: var(--sse-shadow);
 }
 
-.sse-settings-page:not(.sse--no-theme) .sse-dialog-hint {
+:is(.sse-settings-page, .sse-settings-editor):not(.sse--no-theme) .sse-dialog-hint {
   color: var(--sse-color-muted);
 }

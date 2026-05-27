@@ -183,10 +183,15 @@ packages/
 │       └── editor-data.test.ts          # Vitest
 └── schema-settings-editor-vue/          # Vue 3 UI
     └── src/
-        ├── index.ts                     # exports SettingsPage, editors
+        ├── index.ts                     # exports SettingsEditor, SettingsNav, SettingsPage, useSettingsDocument
+        ├── useSettingsDocument.ts       # load/save/dirty (full-doc PUT, per-key save)
         ├── components/
         │   ├── SettingsPage/
-        │   │   └── SettingsPage.vue       # shell: nav, load/save, JSON toggle
+        │   │   └── SettingsPage.vue       # compose: SettingsNav + SettingsEditor
+        │   ├── SettingsEditor/
+        │   │   └── SettingsEditor.vue     # single-key panel (host integration surface)
+        │   ├── SettingsNav/
+        │   │   └── SettingsNav.vue        # optional demo nav
         │   ├── TableEditor/
         │   │   └── TableEditor.vue        # collection / properties tables
         │   └── StringListEditor/

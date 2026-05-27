@@ -6,9 +6,65 @@ import { SettingsPage } from '@hyperdav/schema-settings-editor-vue';
 const apiOk = ref<boolean | null>(null);
 const activeKey = ref('tags');
 const useDefaultTheme = ref(true);
-const showDemoChrome = ref(true);
+/** Title, scenario blurb, dirty lab, API banner — editor stays visible. */
+const showDemoDebugPanels = ref(true);
 /** Fill remaining viewport (pinned footer). Off = panel height follows content. */
 const fillViewportHeight = ref(false);
+
+/** Dirty-state lab — mirrors inventory nav guard pattern. */
+const blockNavWhenDirty = ref(true);
+const logDirtyChanges = ref(false);
+const dirtyByKey = ref<Record<string, boolean>>({});
+const dirtyLeaveTarget = ref('shippingBoxSizes');
+const settingsPageRef = ref<{ discardSetting: (key: string) => void } | null>(null);
+
+const activeTabDirty = computed(() => !!dirtyByKey.value[activeKey.value]);
+
+const dirtyKeyList = computed(() =>
+  keys.filter((k) => dirtyByKey.value[k]),
+);
+
+function onDirtyChange(key: string, dirty: boolean) {
+  dirtyByKey.value = { ...dirtyByKey.value, [key]: dirty };
+  if (logDirtyChanges.value) {
+    console.log('[sse dirty-change]', key, dirty);
+  }
+}
+
+function requestActiveKey(next: string): boolean {
+  if (next === activeKey.value) return true;
+  const leaving = activeKey.value;
+  if (blockNavWhenDirty.value && dirtyByKey.value[leaving]) {
+    if (
+      !confirm(
+        `Discard unsaved changes to "${labels[leaving] ?? leaving}"?`,
+      )
+    ) {
+      return false;
+    }
+    settingsPageRef.value?.discardSetting(leaving);
+    onDirtyChange(leaving, false);
+  }
+  activeKey.value = next;
+  return true;
+}
+
+const guardedActiveKey = computed({
+  get: () => activeKey.value,
+  set: (next: string) => {
+    requestActiveKey(next);
+  },
+});
+
+function tryLeaveTab() {
+  const idx = keys.indexOf(activeKey.value);
+  const next = keys[(idx + 1) % keys.length] ?? keys[0];
+  requestActiveKey(next);
+}
+
+function tryLeaveToSelected() {
+  requestActiveKey(dirtyLeaveTarget.value);
+}
 
 const keys = [
   'tags',
@@ -181,14 +237,17 @@ onMounted(async () => {
   <div
     class="demo-app"
     :class="{
-      'demo-app--minimal': !showDemoChrome,
+      'demo-app--minimal': !showDemoDebugPanels,
       'demo-app--panel-fill': fillViewportHeight,
     }"
   >
     <div class="demo-controls">
-      <label class="demo-control-toggle" title="Title, test scenario, and other demo-only copy">
-        <input v-model="showDemoChrome" type="checkbox" />
-        <span>Demo info</span>
+      <label
+        class="demo-control-toggle"
+        title="Header, test scenario, dirty lab, and API warning"
+      >
+        <input v-model="showDemoDebugPanels" type="checkbox" />
+        <span>Demo & debug panels</span>
       </label>
       <label
         class="demo-control-toggle"
@@ -204,9 +263,61 @@ onMounted(async () => {
         <input v-model="fillViewportHeight" type="checkbox" />
         <span>Fill viewport height</span>
       </label>
+      <label
+        class="demo-control-toggle"
+        title="Confirm before leaving a tab with unsaved edits (inventory-style)"
+      >
+        <input v-model="blockNavWhenDirty" type="checkbox" />
+        <span>Block nav when dirty</span>
+      </label>
+      <label
+        class="demo-control-toggle"
+        title="Log dirty-change events to the browser console"
+      >
+        <input v-model="logDirtyChanges" type="checkbox" />
+        <span>Log dirty changes</span>
+      </label>
     </div>
 
-    <template v-if="showDemoChrome">
+    <template v-if="showDemoDebugPanels">
+    <section class="demo-dirty-lab" aria-label="Dirty state test controls">
+      <div class="demo-dirty-lab-head">
+        <span class="demo-dirty-lab-kicker">Dirty lab</span>
+        <span
+          class="demo-dirty-pill"
+          :class="activeTabDirty ? 'demo-dirty-pill--yes' : 'demo-dirty-pill--no'"
+        >
+          {{ activeTabDirty ? 'Active tab: dirty' : 'Active tab: clean' }}
+        </span>
+      </div>
+      <p class="demo-dirty-lab-hint">
+        Edit the current setting, then use <strong>Try leave tab</strong> or the package nav.
+        With <strong>Block nav when dirty</strong> on, confirm discards edits and restores the last
+        saved value; cancel keeps you on the tab.
+      </p>
+      <div class="demo-dirty-lab-actions">
+        <button type="button" class="demo-dirty-btn" @click="tryLeaveTab">
+          Try leave tab (next)
+        </button>
+        <label class="demo-dirty-goto">
+          <span class="demo-dirty-goto-label">Try go to</span>
+          <select v-model="dirtyLeaveTarget" class="demo-dirty-select">
+            <option v-for="key in keys" :key="key" :value="key">
+              {{ labels[key] ?? key }}
+            </option>
+          </select>
+          <button type="button" class="demo-dirty-btn" @click="tryLeaveToSelected">
+            Go
+          </button>
+        </label>
+      </div>
+      <p v-if="dirtyKeyList.length" class="demo-dirty-keys">
+        Dirty keys:
+        <code v-for="key in dirtyKeyList" :key="key" class="demo-dirty-key">{{ key }}</code>
+      </p>
+      <p v-else class="demo-dirty-keys demo-dirty-keys--none">No dirty keys</p>
+    </section>
+
       <header class="demo-header">
         <h1>Schema Settings Editor</h1>
         <p class="demo-subtitle">Demo · Vue 3 + <code>SettingsEditor.Demo.Api</code></p>
@@ -217,7 +328,6 @@ onMounted(async () => {
           </template>
         </p>
       </header>
-    </template>
 
     <p v-if="apiOk === false" class="demo-banner demo-banner--warn">
       API not reachable. Start the API, then refresh:
@@ -225,7 +335,7 @@ onMounted(async () => {
       or <code>bash scripts/run-demo.sh</code>
     </p>
 
-    <section v-if="showDemoChrome && activeScenario" class="demo-scenario">
+    <section v-if="activeScenario" class="demo-scenario">
       <div class="demo-scenario-head">
         <span class="demo-scenario-kicker">Test scenario</span>
         <h2 class="demo-scenario-title">{{ activeScenario.title }}</h2>
@@ -238,11 +348,14 @@ onMounted(async () => {
         Key: <code>{{ activeKey }}</code>
       </p>
     </section>
+    </template>
 
     <div class="demo-editor-host" :class="{ 'demo-editor-host--fill': fillViewportHeight }">
       <SettingsPage
-        v-model:active-key="activeKey"
+        ref="settingsPageRef"
+        v-model:active-key="guardedActiveKey"
         :keys="keys"
+        @dirty-change="onDirtyChange"
         :labels="labels"
         panel-width="100%"
         :fixed-panel="fillViewportHeight"
@@ -334,6 +447,125 @@ body {
 .demo-control-toggle input {
   margin: 0;
   accent-color: #4f46e5;
+}
+
+.demo-dirty-lab {
+  flex-shrink: 0;
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border: 1px solid #e2e6ef;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.demo-dirty-lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.demo-dirty-lab-kicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c6578;
+}
+
+.demo-dirty-pill {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.demo-dirty-pill--no {
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.demo-dirty-pill--yes {
+  color: #b45309;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+}
+
+.demo-dirty-lab-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: #5c6578;
+  line-height: 1.45;
+}
+
+.demo-dirty-lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.demo-dirty-btn {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1a1d26;
+  cursor: pointer;
+  background: #f4f5f7;
+  border: 1px solid #c8ceda;
+  border-radius: 6px;
+}
+
+.demo-dirty-btn:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+}
+
+.demo-dirty-goto {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.demo-dirty-goto-label {
+  color: #5c6578;
+  font-weight: 500;
+}
+
+.demo-dirty-select {
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  border: 1px solid #c8ceda;
+  border-radius: 6px;
+}
+
+.demo-dirty-keys {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: #5c6578;
+}
+
+.demo-dirty-keys--none {
+  font-style: italic;
+}
+
+.demo-dirty-key {
+  margin: 0 0.15rem 0 0.35rem;
+  padding: 0.1em 0.35em;
+  font-size: 0.75rem;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 4px;
 }
 
 .demo-header {
@@ -478,7 +710,8 @@ body {
   overflow: hidden;
 }
 
-.demo-editor-host--fill > .sse-settings-page {
+.demo-editor-host--fill > .sse-settings-page,
+.demo-editor-host--fill > .sse-settings-editor {
   flex: 1 1 0;
   width: 100%;
   min-height: 0;
@@ -487,12 +720,14 @@ body {
 }
 
 /* Host / external CSS example when layout-only + fill */
-.demo-editor-host--fill > .sse-settings-page.sse--no-theme {
+.demo-editor-host--fill > .sse-settings-page.sse--no-theme,
+.demo-editor-host--fill > .sse-settings-editor.sse--no-theme {
   --sse-layout-height: 100%;
   --sse-editor-height: 100%;
 }
 
-.demo-editor-host--fill > .sse-settings-page.sse--no-theme .sse-editor.sse-editor--fixed {
+.demo-editor-host--fill > .sse-settings-page.sse--no-theme .sse-editor.sse-editor--fixed,
+.demo-editor-host--fill > .sse-settings-editor.sse--no-theme .sse-editor.sse-editor--fixed {
   flex: 1 1 0;
   min-height: 0;
   min-width: 0;
